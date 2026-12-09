@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hedgehog or Fox? The sustainable investing screening game</title>
+<meta name="description" content="Four rounds, five minutes: can you spot what sustainable investing screens miss? Based on Big Money, Better World? by Jan Anton van Zanten (Palgrave Macmillan, 2026).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fefde1; --navy:#183145; --teal:#438d90; --lime:#adc75b; --limesoft:#c9dca3; --orange:#f4a85a; --coin:#f9d399;
+  --ink:#183145; --muted:#4d6270;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:'Montserrat','Helvetica Neue',Arial,sans-serif}
+body{min-height:100dvh}
+.app{max-width:460px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mark{font-weight:800;font-size:13px;letter-spacing:.02em;line-height:1;text-transform:uppercase}
+.mark .a{color:var(--navy)} .mark .b{color:var(--navy);font-weight:600} .mark .c{color:var(--teal)}
+.dots{display:flex;gap:6px}
+h1,.score,.stack,.icons svg{filter:url(#ink)}
+.dots i{width:22px;height:6px;border-radius:3px;background:#e4e2b8}
+.dots i.on{background:var(--teal)} .dots i.now{background:var(--navy)}
+main{flex:1;display:flex;flex-direction:column}
+h1{font-weight:800;font-size:34px;line-height:1.02;margin:6px 0 10px;text-transform:uppercase;letter-spacing:-.01em}
+h1 .t{color:var(--teal)}
+h2{font-weight:800;font-size:24px;line-height:1.08;margin:4px 0 8px;text-transform:uppercase}
+h2 .t{color:var(--teal)}
+p{font-size:16px;line-height:1.38;margin:0 0 10px}
+.small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.kicker{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+.spacer{flex:1}
+.btn{appearance:none;border:0;border-radius:14px;padding:15px 16px;font:800 16px 'Montserrat',Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;width:100%;background:var(--navy);color:var(--cream)}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn.orange{background:var(--orange);color:var(--navy)}
+.btn[disabled]{opacity:.4}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.card{background:#fff;border:2px solid var(--navy);border-radius:18px;padding:16px;margin:8px 0}
+.card.soft{background:var(--limesoft);border-color:var(--limesoft)}
+.card.navy{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.card.navy .small{color:#b9c9d3}
+.name{font-weight:800;font-size:26px;text-transform:uppercase;line-height:1;margin-bottom:6px}
+.fb{border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px;line-height:1.35}
+.fb.ok{background:var(--teal);color:#fff}
+.fb.no{background:var(--orange);color:var(--navy)}
+.fb b{font-weight:800}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--navy);flex:none;background:#ddd}
+.avatar.big{width:104px;height:104px}
+.who{display:flex;gap:14px;align-items:center;margin:6px 0 10px}
+.who .small{margin:0}
+.icons{display:flex;gap:8px;align-items:flex-end;margin:4px 0}
+.icons svg{height:64px;width:auto}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.badge.top{background:var(--lime);color:var(--navy)} .badge.bot{background:var(--orange);color:var(--navy)}
+table.rt{width:100%;border-collapse:collapse;margin:6px 0 4px}
+table.rt td{padding:9px 4px;border-bottom:1px solid #e4e2b8;font-size:15px;vertical-align:middle}
+table.rt td:first-child{font-weight:800}
+.pick{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px 14px;margin:7px 0;font:600 15px/1.3 'Montserrat',Arial,sans-serif;color:var(--navy);cursor:pointer}
+.pick .v{display:inline-block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-bottom:4px}
+.pick .v.pen{background:var(--orange)} .pick .v.kept{background:var(--limesoft)}
+.pick.sel{background:var(--navy);color:var(--cream)}
+.pick.sel .v{color:var(--navy)}
+.pick.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pick.wrong{background:var(--orange);border-color:var(--orange)}
+.pick .why{display:block;margin-top:6px;font-weight:400;font-size:14px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:11px 14px;margin:6px 0;font:600 15px/1.25 'Montserrat',Arial,sans-serif;color:var(--navy);cursor:pointer}
+.opt b{font-weight:800;text-transform:uppercase}
+.opt.right{background:var(--teal);color:#fff;border-color:var(--teal)}
+.opt.wrong{background:var(--orange);border-color:var(--orange)}
+.quote{font-weight:800;font-size:25px;line-height:1.12;margin:8px 0 6px}
+.quote .t{color:var(--limesoft)}
+.flip{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px 14px;margin:7px 0;font:600 15px/1.3 'Montserrat',Arial,sans-serif;color:var(--navy);cursor:pointer}
+.flip b{display:block;font-weight:800;text-transform:uppercase;font-size:15px;color:var(--teal)}
+.flip .more{display:none;margin-top:6px;font-weight:400}
+.flip.open .more{display:block}
+.score{font-weight:800;font-size:56px;line-height:1;color:var(--teal)}
+.fine{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.35}
+a{color:var(--teal);font-weight:700}
+.fade{animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-height:700px){h1{font-size:28px}.card{padding:12px}p{font-size:15px}}
+
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.10;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .2  0 0 0 0 .25  0 0 0 .9 0'/></filter><rect width='220' height='220' filter='url(%23g)'/></svg>")}
+.ink{filter:url(#ink)}
+.author{font-weight:300;font-size:13px;line-height:1.05;color:var(--navy);letter-spacing:.01em}
+.dots i{width:11px;height:11px;border-radius:50%;background:transparent;border:2px solid #cfcc9f}
+.dots i.on{background:var(--teal);border-color:var(--teal)} .dots i.now{background:var(--coin);border-color:var(--orange)}
+.lock{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:4px 0 8px}
+.stack{font-weight:700;font-size:35px;line-height:.98;text-transform:uppercase;letter-spacing:.005em}
+.stack .n{color:var(--navy);display:block} .stack .t{color:var(--teal);display:block}
+.stack.sm{font-size:30px}
+.sub{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:2px 0 10px}
+.coin{width:14px;height:14px;border-radius:50%;background:var(--coin);border:2px solid var(--orange);display:inline-block;vertical-align:-2px;margin-right:6px}
+.btn.go{position:sticky;bottom:6px;z-index:6;box-shadow:0 0 0 8px var(--cream)}
+.btn{border-radius:12px;letter-spacing:.06em;font-weight:700}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  16 0 0 0 -4.2" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+<div class="app">
+  <div class="top">
+    <div class="author">Jan Anton<br>van Zanten</div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <main id="main"></main>
+</div>
+
+<script>
+/* ---------- CONFIG (edit here) ---------- */
+var GOATCOUNTER_CODE = "";
+if (GOATCOUNTER_CODE){ var gs=document.createElement('script'); gs.async=true; gs.src='//gc.zgo.at/count.js'; gs.setAttribute('data-goatcounter','https://'+GOATCOUNTER_CODE+'.goatcounter.com/count'); document.head.appendChild(gs); }
+var BOOK_URL = "https://link.springer.com/book/10.1007/978-3-032-32442-9";
+var INTERVIEW_URL = "https://www.rsm.nl/discovery/2026/big-money-better-world/";
+var SHARE_TEXT = "Play the game: hedgehog or fox? Can you spot what sustainable investing screens miss? (free, 5 minutes)";
+var SHARE_URL = "https://investibleimpactinnovations.github.io/BigMoneyBetterWorld/";
+var PORTRAIT = "data:image/jpeg;base64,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";
+
+/* ---------- icons (original illustrations) ---------- */
+var HEDGEHOG = '<svg viewBox="0 0 120 80" aria-label="Hedgehog"><path d="M8 62 L12 40 L24 50 L26 26 L40 42 L46 18 L58 38 L68 14 L76 36 L90 22 L92 44 L106 38 L100 62 Z" fill="#183145"/><path d="M92 60 Q118 54 116 66 Q110 76 92 72 Z" fill="#f4a85a"/><circle cx="104" cy="62" r="2.2" fill="#183145"/><circle cx="116" cy="65" r="2.6" fill="#183145"/><rect x="30" y="62" width="8" height="10" rx="3" fill="#183145"/><rect x="64" y="62" width="8" height="10" rx="3" fill="#183145"/></svg>';
+var FOX = '<svg viewBox="0 0 120 80" aria-label="Fox"><path d="M16 66 L34 12 L58 34 L82 12 L104 66 Q60 88 16 66 Z" fill="#f4a85a"/><path d="M36 62 Q60 92 84 62 Q60 72 36 62 Z" fill="#fefde1"/><path d="M38 22 L46 36 L34 38 Z M82 22 L74 36 L86 38 Z" fill="#183145"/><circle cx="46" cy="50" r="3" fill="#183145"/><circle cx="74" cy="50" r="3" fill="#183145"/><circle cx="60" cy="70" r="4" fill="#183145"/></svg>';
+
+/* ---------- state ---------- */
+var S = { step: 0, score: 0, r1: 0, r2: 0, r3: 0, i: 0, picked: {}, done: false };
+var STEPS = ['intro1','intro2','r1','r1reveal','r2','r3','r3verdict','r4','end'];
+var ROUND_OF = {r1:1,r1reveal:1,r2:2,r3:3,r3verdict:3,r4:4,end:4};
+
+var $main = document.getElementById('main');
+var $dots = document.getElementById('dots');
+
+function go(name){ S.step = STEPS.indexOf(name); S.i = 0; render(); window.scrollTo(0,0); }
+function next(){ S.step++; S.i = 0; render(); window.scrollTo(0,0); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function renderDots(){
+  var r = ROUND_OF[STEPS[S.step]] || 0, h = '';
+  for (var k=1;k<=4;k++) h += '<i class="'+(k<r?'on':(k===r?'now':''))+'"></i>';
+  $dots.innerHTML = r ? h : '';
+}
+
+/* ---------- data ---------- */
+var R1 = [
+  {n:'British American Tobacco', d:'A tobacco company. Its core products damage human health.', a:false, f:'In his lectures, no hands go up: the core product harms health.'},
+  {n:'Glencore', d:'A mining and trading group that pleaded guilty in 2022 to a bribery scheme US prosecutors called staggering.', a:false, f:'No hands here either: this is a serious governance failure.'},
+  {n:'SunPower', d:'A solar pioneer.', a:true, f:'All hands go up: its products advance clean energy.'},
+  {n:'Evoqua', d:'Keeps industrial wastewater clean.', a:true, f:'All hands go up: its products advance clean water.'}
+];
+var R2 = [
+  {n:'A wind turbine maker', v:'pen', t:'Penalised', w:'Making turbines carries a substantial carbon footprint, yet the product cuts emissions elsewhere. A carbon-only screen punishes it.'},
+  {n:'A lithium miner', v:'pen', t:'Penalised', w:'Mining is carbon-heavy, yet lithium is essential for the energy transition. Same blind spot.'},
+  {n:'Algoma Steel', v:'pen', t:'Penalised', w:'It looks like a heavy polluter today. But its spending on electric arc furnaces is expected to cut emissions materially. Emissions data look backwards.'},
+  {n:'A food company selling unhealthy products (illustrative)', v:'kept', t:'Kept', w:'Low carbon footprint, so it passes. A carbon-only screen is blind to other harms such as unhealthy food, biodiversity loss and addictive algorithms.'}
+];
+var R3 = [
+  {q:'A screen only looks at one topic or one lens. It misses harm outside it.', a:0, e:'Breadth means judging several sustainability goals at once, so harm outside one topic is caught.'},
+  {q:'A screen only shows where a company stands today. Algoma Steel looks dirty now, but is building furnaces to change that.', a:1, e:'Direction: emissions data look backwards. Forward-looking signals show who is really transitioning.'},
+  {q:'A strong score on one goal cancels out serious harm on another.', a:2, e:'A harm floor: grave harm disqualifies a company, whatever it scores elsewhere.'}
+];
+var FIX = [
+  {k:'Breadth', d:'Judge impact across several sustainability goals at once.'},
+  {k:'Direction', d:'Weigh where a company is heading, not only where it stands.'},
+  {k:'A harm floor', d:'Grave harm disqualifies a company. It is not netted away.'}
+];
+
+/* ---------- screens ---------- */
+function view(name){
+  if (name==='intro1') return '<div class="fade">'+
+    '<div class="lock"><div class="stack"><span class="n">Hedgehog</span><span class="t">or<br>fox?</span></div>'+
+    '<div class="icons" style="flex-direction:column;align-items:flex-end;gap:14px;margin:0">'+HEDGEHOG+FOX+'</div></div>'+
+    '<div class="sub">A 5-minute game on sustainable investing</div>'+
+    '<p>Trillions are invested &ldquo;sustainably&rdquo;. Which companies count is decided before any money moves. That decision is the <b>screen</b>.</p>'+
+    '<p>If the screen is wrong, the money funds harm and overlooks the companies that help. Can you spot what the usual screens miss? Four rounds, real company examples.</p>'+
+    '<div class="spacer"></div><button class="btn go" onclick="next()">Play</button>'+
+    '<div class="fine"><span class="coin"></span>Free. Based on <i>Big Money, Better World?</i> by Jan Anton van Zanten (Palgrave Macmillan, 2026).</div></div>';
+
+  if (name==='intro2') return '<div class="fade">'+
+    '<div class="who"><img class="avatar" src="'+PORTRAIT+'" alt="Jan Anton van Zanten">'+
+    '<p class="small"><b>Jan Anton van Zanten</b><br>Head of Sustainable Investing at Osmosis Investment Management NL and Visiting Fellow at Erasmus University Rotterdam (Springer, 2026).</p></div>'+
+    '<p>Philosopher Isaiah Berlin sorted thinkers into two animals. A <b>hedgehog</b> knows one big thing and curls up around it. A <b>fox</b> knows many things and adapts.</p>'+
+    '<p>In the book, much of sustainable investing is hedgehog thinking: one rating, one topic, one number. The fix is a fox: plural and grounded in science (Osmosis, 2026).</p>'+
+    '<div class="card soft"><b>Your job:</b> test the hedgehog screens, then build the fox screen.</div>'+
+    '<div class="spacer"></div><button class="btn go" onclick="next()">Round 1: Raise your hand</button>'+
+    '<div class="fine">Examples come from his ECGI blog, &ldquo;Sustainable Investing Deserves Better Diagnostics&rdquo; (2026).</div></div>';
+
+  if (name==='r1'){
+    var c = R1[S.i], ans = S.picked['r1'+S.i];
+    var h = '<div class="fade"><div class="kicker">Round 1 &middot; Raise your hand &middot; '+(S.i+1)+'/4</div>'+
+      '<h2>Judge on <span class="t">impact only</span></h2>'+
+      '<p class="small">Would you put this company in a sustainable portfolio, judging only on its environmental and social impact?</p>'+
+      '<div class="card"><div class="name">'+c.n+'</div><p style="margin:0">'+c.d+'</p></div>';
+    if (ans===undefined){
+      h += '<div class="row"><button class="btn teal" onclick="r1(true)">Hand up</button><button class="btn ghost" onclick="r1(false)">No hand</button></div>';
+    } else {
+      var ok = (ans===c.a);
+      h += '<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'Same as the room. ':'Different from the room. ')+'</b>'+c.f+'</div>'+
+        '<div class="spacer"></div><button id="nextbtn" class="btn go" onclick="r1next()">'+(S.i<3?'Next company':'See the twist')+'</button>';
+    }
+    return h+'<div class="fine">Source: van Zanten, ECGI blog (2026).</div></div>';
+  }
+
+  if (name==='r1reveal') return '<div class="fade"><div class="kicker">The twist</div>'+
+    '<h2>The ratings say <span class="t">the opposite</span></h2>'+
+    '<table class="rt">'+
+    '<tr><td>British American Tobacco</td><td><span class="badge top">Top ESG rating</span></td></tr>'+
+    '<tr><td>Glencore</td><td><span class="badge top">Top ESG rating</span></td></tr>'+
+    '<tr><td>SunPower</td><td><span class="badge bot">Bottom ESG rating</span></td></tr>'+
+    '<tr><td>Evoqua</td><td><span class="badge bot">Bottom ESG rating</span></td></tr></table>'+
+    '<p class="small" style="margin-bottom:8px">As reported in his ECGI blog (2026).</p>'+
+    '<div class="card soft"><b>Why?</b> Most ESG ratings were never built to measure how a company affects the world. They assess whether sustainability issues threaten the company&rsquo;s own profits, so they see one lens: financial materiality.</div>'+
+    '<div class="card"><b>The evidence:</b> across 6,600 companies and four rating providers, his research found the ratings barely separated the most harmful companies, or the solution providers, from the rest (RSM, 2026).</div>'+
+    '<div class="card"><b>Try this:</b> drop the worst quarter of an index by one leading rating. You would still own 73% of the companies asset owners exclude, and 16 of the 17 the European Commission flags for severe environmental damage (ECGI, 2026).</div>'+
+    '<div class="icons">'+HEDGEHOG+'</div>'+
+    '<div class="spacer"></div><button class="btn go" onclick="next()">Round 2: Another hedgehog</button></div>';
+
+  if (name==='r2'){
+    var h = '<div class="fade"><div class="kicker">Round 2 &middot; The emissions hedgehog</div>'+
+      '<h2>Tap every verdict that is <span class="t">wrong</span></h2>'+
+      '<p class="small">An emissions-only screen ranks companies on greenhouse gas emissions today, an idea The Economist argued for in 2022 (ECGI, 2026). Here is what it decides:</p>';
+    for (var k=0;k<R2.length;k++){
+      var c=R2[k], cls='pick', sel=S.picked['r2'+k];
+      if (S.done){ cls += ' right'; } else if (sel){ cls += ' sel'; }
+      h += '<button class="'+cls+'" '+(S.done?'disabled':'onclick="r2tap('+k+')"')+'><span class="v '+c.v+'">'+c.t+'</span><br>'+c.n+
+        (S.done?'<span class="why">'+c.w+'</span>':'')+'</button>';
+    }
+    if (!S.done){
+      h += '<div class="spacer"></div><button class="btn go" onclick="r2check()">Check</button>';
+    } else {
+      h += '<div class="fb ok"><b>All four are wrong.</b> You spotted '+S.r2+' of 4. The common cause: one lens makes a plural problem look simple.</div>'+
+        '<div class="spacer"></div><button class="btn go" onclick="next()">Round 3: Build the fox</button>';
+    }
+    return h+'</div>';
+  }
+
+  if (name==='r3'){
+    var q = R3[S.i], ans = S.picked['r3'+S.i];
+    var h = '<div class="fade"><div class="kicker">Round 3 &middot; Build the fox &middot; '+(S.i+1)+'/3</div>'+
+      '<h2>Which <span class="t">fix</span> does the fox add?</h2><p class="small">Tap the fix that solves the problem.</p>'+
+      '<div class="card"><b>The problem</b><p style="margin:6px 0 0">'+q.q+'</p></div>';
+    for (var k=0;k<3;k++){
+      var cls='opt';
+      if (ans!==undefined){ if (k===q.a) cls+=' right'; else if (k===ans) cls+=' wrong'; }
+      h += '<button class="'+cls+'" '+(ans!==undefined?'disabled':'onclick="r3pick('+k+')"')+'><b>'+FIX[k].k+'</b><br>'+FIX[k].d+'</button>';
+    }
+    if (ans===undefined){
+      h += '<div class="spacer"></div><button class="btn go" disabled>Tap a fix to continue</button>';
+    }
+    if (ans!==undefined){
+      h += '<div class="fb '+(ans===q.a?'ok':'no')+'"><b>'+(ans===q.a?'Right. ':'Not quite. ')+'</b>'+q.e+'</div>';
+      h += '<div class="spacer"></div><button id="nextbtn" class="btn go" onclick="r3next()">'+(S.i<2?'Next problem':'Run the fox screen')+'</button>';
+    }
+    return h+'<div class="fine">Three requirements for better screens, from van Zanten, ECGI blog (2026). All must be grounded in sustainability science.</div></div>';
+  }
+
+  if (name==='r3verdict') return '<div class="fade"><div class="kicker">The fox screen</div>'+
+    '<h2>The hands in the room are <span class="t">vindicated</span></h2>'+
+    '<div class="icons">'+FOX+'</div>'+
+    '<table class="rt">'+
+    '<tr><td>British American Tobacco</td><td>Fails the harm floor: its core product damages health.</td></tr>'+
+    '<tr><td>Glencore</td><td>Its governance record drags the score negative.</td></tr>'+
+    '<tr><td>SunPower</td><td>Scores well: its products advance clean energy.</td></tr>'+
+    '<tr><td>Evoqua</td><td>Scores well: its products advance clean water.</td></tr>'+
+    '<tr><td>Algoma Steel</td><td>Judged on its carbon footprint and on the electric furnaces it is building.</td></tr></table>'+
+    '<div class="card soft">None of this is out of reach. Scores that come close already exist, from SDG scores to transition metrics. The task is to demand better diagnostics, which asset owners can write into mandates (ECGI, 2026).</div>'+
+    '<div class="spacer"></div><button class="btn go" onclick="next()">Round 4: What comes next</button>'+
+    '<div class="fine">Source: van Zanten, ECGI blog (2026).</div></div>';
+
+  if (name==='r4') return '<div class="fade"><div class="kicker">Round 4 &middot; The real work</div>'+
+    '<div class="card navy"><div class="who" style="margin:0"><img class="avatar big" src="'+PORTRAIT+'" alt="Jan Anton van Zanten">'+
+    '<div><div class="quote" style="margin:0">&ldquo;Screening defines the universe, but investing is where the real work begins.&rdquo;</div></div></div>'+
+    '<p class="small" style="margin:10px 0 0">Jan Anton van Zanten, <i>Big Money, Better World?</i> (Palgrave Macmillan, 2026)</p></div>'+
+    '<p class="small">Tap to see what the real work involves:</p>'+
+    flipCard('Stringency','How green should the portfolio be? Only true leaders (dark green), or also neutral and mildly negative firms (lighter green)?')+
+    flipCard('Breadth','Which sustainability themes does the portfolio target, while the underlying screen still catches the harm those themes ignore?')+
+    flipCard('Financial performance','Making sure sustainability drives returns instead of costing them.')+
+    flipCard('Voice','In a field experiment, 21% of companies that received an index provider’s letter asking for a science-based climate target committed to one, against about 16% of those without a letter (RSM, 2026).')+
+    '<div class="fb ok">His honest answer: sustainable investing is no silver bullet, but it can make a limited and meaningful difference (RSM, 2026).</div>'+
+    '<div class="spacer"></div><button class="btn go" onclick="finish()">See my result</button></div>';
+
+  if (name==='end'){
+    var tot = S.score, max = 11, tag, line;
+    if (tot>=10){ tag='Full fox'; line='You see the whole picture. Plural, forward-looking, harm-aware.'; }
+    else if (tot>=6){ tag='Learning fox'; line='You see past the single lens. A few blind spots left.'; }
+    else { tag='Curled-up hedgehog'; line='One lens is comfortable. Play again and widen the view.'; }
+    return '<div class="fade"><div class="kicker">Your result</div>'+
+      '<div class="who"><div class="score">'+tot+'<span style="font-size:24px;color:var(--navy)">/'+max+'</span></div>'+
+      '<div class="icons">'+(tot>=6?FOX:HEDGEHOG)+'</div></div>'+
+      '<h2>'+tag+'</h2><p>'+line+'</p>'+
+      '<div class="card navy"><div class="quote" style="font-size:22px;margin:0">Potential is not <span class="t">impact.</span></div>'+
+      '<p class="small" style="margin:6px 0 0">Jan Anton van Zanten (Osmosis, 2026)</p></div>'+
+      '<div class="kicker" style="margin-top:6px">Play &amp; share</div>'+
+      '<a class="btn orange" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/?text='+encodeURIComponent(SHARE_TEXT+' '+shareUrl())+'" target="_blank" rel="noopener" onclick="cnt(\'share\')">Share with a friend</a>'+
+      '<div style="height:8px"></div><button class="btn teal" onclick="share()">Copy link</button><p id="copied" class="small" style="margin:6px 0 0;text-align:center"></p>'+
+      '<div style="height:8px"></div><button class="btn ghost" onclick="restart()">Play again</button>'+
+      '<p class="small" style="margin-top:12px;text-align:center">Want the full argument? <a href="'+BOOK_URL+'" target="_blank" rel="noopener" onclick="cnt(\'book\')">The book</a> &middot; <a href="'+INTERVIEW_URL+'" target="_blank" rel="noopener" onclick="cnt(\'interview\')">RSM interview</a></p>'+
+      '<div class="fine">An independent promo game built from public sources: ECGI blog (2026), RSM Discovery interview (2026), Osmosis article (2026) and the book (Palgrave Macmillan, 2026). Not an official publication of the author, the publisher or Osmosis. Company examples are his, as reported in those sources. Illustrations are original.</div></div>';
+  }
+  return '';
+}
+
+function flipCard(t,b){ return '<button class="flip" onclick="this.classList.toggle(\'open\')"><b>'+t+'</b><span class="more">'+b+'</span></button>'; }
+
+/* ---------- logic ---------- */
+function r1(a){ S.picked['r1'+S.i]=a; if (a===R1[S.i].a){ S.r1++; S.score++; } render(); }
+function r1next(){ if (S.i<3){ S.i++; render(); } else next(); }
+function r2tap(k){ S.picked['r2'+k] = !S.picked['r2'+k]; render(); }
+function r2check(){ var n=0; for (var k=0;k<4;k++) if (S.picked['r2'+k]) n++; S.r2=n; S.score+=n; S.done=true; render(); }
+function r3pick(k){ S.picked['r3'+S.i]=k; if (k===R3[S.i].a){ S.r3++; S.score++; } render(); }
+function r3next(){ if (S.i<2){ S.i++; render(); } else next(); }
+function finish(){ cnt('finish'); next(); }
+function restart(){ S={step:0,score:0,r1:0,r2:0,r3:0,i:0,picked:{},done:false}; render(); }
+function cnt(p){ try{ if (window.goatcounter && goatcounter.count) goatcounter.count({path:p,title:p,event:true}); }catch(e){} }
+function shareUrl(){ return SHARE_URL || location.href.split('#')[0]; }
+function share(){
+  cnt('share');
+  var txt = SHARE_TEXT+' '+shareUrl(), el=document.getElementById('copied');
+  function done(ok){ if (el) el.textContent = ok ? 'Link copied. Paste it to a friend.' : 'Copy this: '+txt; }
+  try { navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);}); } catch(e){ done(false); }
+}
+function render(){ renderDots(); $main.innerHTML = view(STEPS[S.step]);
+  var nb=document.getElementById('nextbtn'); if (nb){ setTimeout(function(){ nb.scrollIntoView({block:'end',behavior:'smooth'}); },60); } }
+render();
+</script>
+</body>
+</html>
